@@ -80,7 +80,8 @@ Run 1 gave similar values (ATE 0.0146 / 0.0095 m, RRE 0.164 / 0.139 deg): multit
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2024/repos/ApdowJN__Stereo-NEC
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ApdowJN__Stereo-NEC.git
+cd ApdowJN__Stereo-NEC
 docker build --progress=plain -t osrr/apdowjn__stereo-nec:demo .
 docker/fetch_euroc.sh /data/ecervera/replication_scratch/ApdowJN__Stereo-NEC/data
 docker run --rm --name osrr_stereonec -v /data/ecervera/replication_scratch/ApdowJN__Stereo-NEC/data:/data \
