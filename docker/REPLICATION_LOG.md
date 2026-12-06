@@ -4,23 +4,23 @@ year: 2024
 repo: ApdowJN__Stereo-NEC
 url: https://github.com/ApdowJN/Stereo-NEC
 commit: c08452f
-paper: Stereo-NEC: Enhancing Stereo Visual-Inertial SLAM Initialization with Normal Epipolar Constraints
+paper: "Stereo-NEC: Enhancing Stereo Visual-Inertial SLAM Initialization with Normal Epipolar Constraints"
 languages: C++, Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/fetch_euroc.sh, docker/remote_zip.py
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded EuRoC MAV V1_02_medium ASL zip (668 MB, range-extracted from the ETH Research Collection vicon_room1.zip)
 demo: headless stereo-inertial ORB-SLAM3+Stereo-NEC on EuRoC V1_02_medium (1710 frames, no viewer); 30 IMU initializations evaluated with the repo's scripts/test_euroc.py (ATE/RRE vs. ground truth)
 run_command: docker build --progress=plain -t osrr/apdowjn__stereo-nec:demo . && docker/fetch_euroc.sh /path/euroc && docker run --rm --name osrr_stereonec -v /path/euroc:/data -v /path/out:/out osrr/apdowjn__stereo-nec:demo
 result: success
-result_detail: EuRoC V1_02: 30/30 initializations (2.3 s windows; NEC gyro bias ~185 ms, MAP 0.8 ms, 3-DoF BA 9 ms); init ATE mean 0.021 m w/o VIBA / 0.014 m w/ VIBA, RRE mean 0.19 / 0.17 deg; RESULT: PASS
+result_detail: "EuRoC V1_02: 30/30 initializations (2.3 s windows; NEC gyro bias ~185 ms, MAP 0.8 ms, 3-DoF BA 9 ms); init ATE mean 0.021 m w/o VIBA / 0.014 m w/ VIBA, RRE mean 0.19 / 0.17 deg; RESULT: PASS"
 fixes: dead ETH EuRoC URLs -> range-extract V1_02_medium.zip from ETH Research Collection; Ceres 1.14 FindTBB fails with 22.04 oneTBB -> build Ceres without SuiteSparse/CXSparse; build.sh unbounded make -j -> -j8
 image_size: 2.78 GB
 build_minutes: 8
 work_minutes: 60
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
